@@ -2,7 +2,15 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 import { getFileContentAtRef, getMergeBase } from "./git.ts";
 
 describe("git helpers", () => {
@@ -82,6 +90,23 @@ describe("git helpers", () => {
           path.join(repoDir, "locales/fr.json"),
         ),
       ).toBeNull();
+    });
+  });
+
+  describe("environment", () => {
+    afterEach(() => {
+      vi.unstubAllEnvs();
+      process.chdir(path.join(repoDir, "locales"));
+    });
+
+    it("passes the GIT_* variables of the user's environment to git", async () => {
+      process.chdir(os.tmpdir());
+      vi.stubEnv("GIT_DIR", path.join(repoDir, ".git"));
+      // A fresh module, whose git instance is created with the stubbed environment
+      vi.resetModules();
+      const git = await import("./git.ts");
+
+      expect(await git.getMergeBase("main")).toBe(forkCommit);
     });
   });
 });
