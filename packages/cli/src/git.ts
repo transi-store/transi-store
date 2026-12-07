@@ -10,7 +10,9 @@ enum MainBranch {
 
 function getGit(): SimpleGit {
   if (!gitInstance) {
-    gitInstance = simpleGit();
+    // git runs on behalf of the user: keep the GIT_* variables of their environment
+    // (GIT_SSH_COMMAND, GIT_ASKPASS, GIT_CONFIG_*…), which simple-git strips by default
+    gitInstance = simpleGit({ allowEnvironment: Object.keys(process.env) });
   }
   return gitInstance;
 }
