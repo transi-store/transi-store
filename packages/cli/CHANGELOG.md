@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2.7.1
+
+### Patch Changes
+
+- [#235](https://github.com/transi-store/transi-store/pull/235) [`4581672`](https://github.com/transi-store/transi-store/commit/4581672a73cb5413a57520ad07f46e234cc1d117) Thanks [@Nickinthebox](https://github.com/Nickinthebox)! - Upgrade `simple-git` to 4.1, which fixes CVE-2026-102828 in `simple-git` and CVE-2026-102829 in its argument parser.
+
 ## 2.7.0
 
 ### Minor Changes
