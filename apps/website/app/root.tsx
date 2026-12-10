@@ -24,6 +24,7 @@ import {
 import { queryCounterMiddleware } from "~/middleware/query-counter.server";
 import { system } from "~/theme";
 import { getUserFromSession } from "~/lib/session.server";
+import { getOrigin } from "~/lib/origin.server";
 import { Header } from "~/components/Header";
 import { Footer } from "~/components/Footer";
 import { Toaster } from "~/components/ui/toaster";
@@ -39,6 +40,7 @@ export async function loader({ request, context }: Route.LoaderArgs) {
   const locale = getLocale(context);
 
   const url = new URL(request.url);
+  const origin = getOrigin(request);
   const { pathname: pathWithoutLocale } = stripLocalePrefix(url.pathname);
   const isPublicLocalizable = isLocalizablePublicPath(pathWithoutLocale);
 
@@ -51,7 +53,7 @@ export async function loader({ request, context }: Route.LoaderArgs) {
     const buildLocaleUrl = (code: string) => {
       const prefix = code === DEFAULT_LANGUAGE_CODE ? "" : `/${code}`;
       const path = pathWithoutLocale === "/" ? "" : pathWithoutLocale;
-      return `${url.origin}${prefix}${path || "/"}`;
+      return `${origin}${prefix}${path || "/"}`;
     };
 
     hreflangLinks = AVAILABLE_LANGUAGES.map((lang) => ({
@@ -65,7 +67,7 @@ export async function loader({ request, context }: Route.LoaderArgs) {
     const baseParams = new URLSearchParams(url.searchParams);
     baseParams.delete("lng");
     const search = baseParams.size > 0 ? `?${baseParams.toString()}` : "";
-    canonicalHref = `${url.origin}${url.pathname}${search}`;
+    canonicalHref = `${origin}${url.pathname}${search}`;
     xDefaultHref = canonicalHref;
   }
 
