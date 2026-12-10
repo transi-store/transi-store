@@ -23,8 +23,8 @@ const builder = new XMLBuilder({
 });
 
 export function loader({ request }: Route.LoaderArgs) {
-  const url = new URL(request.url);
-  const isProductionDomain = url.origin === DEFAULT_DOMAIN_ROOT;
+  const isProductionDomain =
+    new URL(request.url).host === new URL(DEFAULT_DOMAIN_ROOT).host;
 
   // Only serve a real sitemap on the production domain
   if (!isProductionDomain && import.meta.env.PROD) {
