@@ -6,7 +6,8 @@
     },
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**", "build/**"]
+      "outputs": ["dist/**", "build/**"],
+      "env": ["DOMAIN_ROOT"]
     },
     "lint": {
       "dependsOn": ["//#lint:eslint", "lint:types"]
