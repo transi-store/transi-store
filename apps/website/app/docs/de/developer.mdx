@@ -86,7 +86,7 @@ make up      # Startet die Docker-Container für die Produktion
 | `GOOGLE_CLIENT_SECRET` | Mindestens ein Anbieter | Google OAuth Client Secret |
 | `GITHUB_CLIENT_ID` | Mindestens ein Anbieter | GitHub OAuth App Client ID |
 | `GITHUB_CLIENT_SECRET` | Mindestens ein Anbieter | GitHub OAuth App Client Secret |
-| `DOMAIN_ROOT` | Ja | Öffentliche URL Ihrer Instanz (für OAuth-Redirect-URIs) |
+| `DOMAIN_ROOT` | Ja | Öffentliche URL Ihrer Instanz (für OAuth-Redirect-URIs). Wird auch beim Build gelesen, damit Formularübermittlungen hinter einem TLS-terminierenden Reverse Proxy akzeptiert werden |
 
 ### OAuth-Anbieter einrichten
 

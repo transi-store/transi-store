@@ -86,7 +86,7 @@ make up      # Iniciar contenedores Docker de producción
 | `GOOGLE_CLIENT_SECRET` | Al menos un proveedor | Secreto de cliente de Google OAuth |
 | `GITHUB_CLIENT_ID` | Al menos un proveedor | ID de cliente de aplicación de GitHub OAuth |
 | `GITHUB_CLIENT_SECRET` | Al menos un proveedor | Secreto de cliente de aplicación de GitHub OAuth |
-| `DOMAIN_ROOT` | Sí | URL pública de su instancia (utilizada para las URI de redirección de OAuth) |
+| `DOMAIN_ROOT` | Sí | URL pública de su instancia (utilizada para las URI de redirección de OAuth). También se lee durante el build para aceptar los envíos de formularios detrás de un proxy inverso que termina TLS |
 
 ### Configuración de proveedores de OAuth
 
